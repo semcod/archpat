@@ -121,6 +121,19 @@ class ComparisonAndImpactTests(unittest.TestCase):
         self.assertFalse(affected["source_code_impact_verified"])
         self.assertEqual(impact(graph, "adapter.rest")["dependent_nodes"], [])
 
+    def test_impact_traces_invocations_and_reads_without_response_edges(self):
+        graph = build_graph(make_story(), "modular_monolith")
+
+        actor_flow = set(impact(graph, "actor")["downstream_flow_nodes"])
+        self.assertTrue({
+            "adapter.rest", "adapter.mcp", "adapter.shell",
+            "operation.submit", "operation.result", "read_model",
+        }.issubset(actor_flow))
+        self.assertNotIn("uritime", actor_flow)
+
+        query_flow = impact(graph, "operation.result")["downstream_flow_nodes"]
+        self.assertEqual(query_flow, ["read_model"])
+
     def test_impact_rejects_unknown_nodes(self):
         with self.assertRaises(ValueError):
             impact(build_graph(make_story(), "modular_monolith"), "not-a-node")
