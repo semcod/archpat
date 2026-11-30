@@ -15,8 +15,10 @@ def impact(graph: ArchitectureGraph, node_id: str) -> dict:
     dependencies.add_edges_from((e.target, e.source) for e in graph.edges if e.kind == "depends_on")
     flow = nx.DiGraph()
     flow.add_nodes_from(n.id for n in graph.nodes)
+    # Follow forward calls and storage access. Responses would create paths
+    # back through an adapter into otherwise unrelated operations.
     flow.add_edges_from((e.source, e.target) for e in graph.edges
-                        if e.kind in {"command", "query", "event", "write"})
+                        if e.kind in {"invoke", "command", "query", "event", "read", "write"})
     dependent_ids = sorted(nx.descendants(dependencies, node_id))
     flow_ids = sorted(nx.descendants(flow, node_id))
     return {"schema_version": "archpat.impact/v1", "node_id": node_id,
