@@ -1,0 +1,30 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-004",
+  "summary": "Implement Etap 3 Forge URT code2schema and Polycell adapters",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-004/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "src/archpat/__init__.py",
+    "src/archpat/code2schema_adapter.py",
+    "src/archpat/forge_adapter.py",
+    "src/archpat/profile_adapters.py",
+    "src/archpat/temporal_adapter.py",
+    "tests/fixtures/forge_snapshot_v1.json",
+    "tests/test_etap3_adapters.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
