@@ -1,0 +1,44 @@
+{
+  "snapshot": {
+    "schema_version": "forge.snapshot/v1",
+    "snapshot_id": "1111111111111111111111111111111111111111111111111111111111111111",
+    "repository": "semcod/sample-service",
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tree_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "files": [
+      {
+        "path": "src/exercise/command.py",
+        "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      {
+        "path": "src/exercise/query.py",
+        "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    ]
+  },
+  "reuse_index": {
+    "schema_version": "forge.reuse-index/v1",
+    "repository": "semcod/sample-service",
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "entries": [
+      {
+        "repository": "semcod/sample-service",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "src/exercise/command.py",
+        "capability": "submit_exercise",
+        "symbols": ["handle_submit"],
+        "source_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "status": "contract_verified"
+      },
+      {
+        "repository": "semcod/sample-service",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "src/exercise/query.py",
+        "capability": "inspect_feedback",
+        "symbols": ["fetch_feedback"],
+        "source_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "status": "source_seen"
+      }
+    ]
+  }
+}
