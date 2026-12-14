@@ -70,8 +70,11 @@ def build_graph(story: StorySpec, variant: str, inventories: list[dict] | None =
     node("projector", "Replayable projector", "projector", "projection",
          properties={"replay_side_effect_free": True, "checkpoint_and_dedup": True})
     node("read_model", "Query projection + checkpoints", "read_model", "projection")
-    edge("outbox", "relay", "event", delivery="at_least_once", encoding="json")
-    edge("relay", "projector", "event", delivery="at_least_once", encoding="json")
+    domain_event_urns = sorted(
+        {urn for op in story.operations if op.kind == "command" for urn in op.output_urns}
+    ) or [f"urn:archpat:event:{story.id}:v1"]
+    edge("outbox", "relay", "event", delivery="at_least_once", encoding="json", data_urns=domain_event_urns)
+    edge("relay", "projector", "event", delivery="at_least_once", encoding="json", data_urns=domain_event_urns)
     edge("projector", "event_store", "read", effect="read")
     edge("projector", "read_model", "write", effect="write", transaction_group="projection_checkpoint")
     edge("projector", "event_store", "depends_on")
