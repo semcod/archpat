@@ -22,7 +22,7 @@ from .models import StorySpec, SynthesisResult
 from .synthesis import synthesize
 
 DEFAULT_URIBUS_URL = "http://127.0.0.1:18799"
-DEFAULT_URIBUS_PROFILE = "d1:3b"
+DEFAULT_URIBUS_PROFILE = "d1:2b"
 URIBUS_DECISION_URI = "proc://uribus/decision/d1"
 MIN_TIMEOUT_SECONDS = 1.0
 MAX_TIMEOUT_SECONDS = 60.0
