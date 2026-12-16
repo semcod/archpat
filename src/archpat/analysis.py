@@ -30,13 +30,21 @@ def diff_graphs(before: ArchitectureGraph, after: ArchitectureGraph) -> dict:
     def compare(old_items: list, new_items: list) -> dict:
         old = {x.id: x.model_dump(mode="json") for x in old_items}
         new = {x.id: x.model_dump(mode="json") for x in new_items}
+        common_keys = sorted(old.keys() & new.keys())
         changed = []
-        for key in sorted(old.keys() & new.keys()):
+        unchanged = []
+        for key in common_keys:
             fields = sorted(k for k in old[key] if old[key][k] != new[key][k])
             if fields:
                 changed.append({"id": key, "changed_fields": fields})
-        return {"added": sorted(new.keys() - old.keys()), "removed": sorted(old.keys() - new.keys()),
-                "changed": changed, "unchanged": sorted(k for k in old.keys() & new.keys() if old[k] == new[k])}
+            else:
+                unchanged.append(key)
+        return {
+            "added": sorted(new.keys() - old.keys()),
+            "removed": sorted(old.keys() - new.keys()),
+            "changed": changed,
+            "unchanged": unchanged,
+        }
 
     nodes = compare(before.nodes, after.nodes)
     edges = compare(before.edges, after.edges)
