@@ -24,6 +24,14 @@ def to_networkx(graph: ArchitectureGraph) -> nx.MultiDiGraph:
     return result
 
 
+def _visible_in_view(kind: str, view: str) -> bool:
+    if view == "dependencies":
+        return kind == "depends_on"
+    if view == "flow":
+        return kind not in {"depends_on", "return"}
+    return False
+
+
 def mermaid(graph: ArchitectureGraph, *, view: str = "flow") -> str:
     if view not in {"flow", "dependencies"}:
         raise ValueError("view must be flow or dependencies")
@@ -39,9 +47,7 @@ def mermaid(graph: ArchitectureGraph, *, view: str = "flow") -> str:
     for edge in graph.edges:
         if edge.source not in labels or edge.target not in labels:
             continue
-        if view == "dependencies" and edge.kind != "depends_on":
-            continue
-        if view == "flow" and edge.kind in {"depends_on", "return"}:
+        if not _visible_in_view(edge.kind, view):
             continue
         lines.append(f'  {labels[edge.source]} -->|"{edge.kind}"| {labels[edge.target]}')
     return "\n".join(lines) + "\n"
