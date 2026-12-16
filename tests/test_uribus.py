@@ -128,7 +128,7 @@ class TestUriBusAdvisory(unittest.TestCase):
         self.assertEqual(req["path"], "/v1/uribus/call")
         self.assertEqual(req["headers"].get("X-Urtlog-Principal"), "archpat-test")
         self.assertEqual(req["body"]["uri"], "proc://uribus/decision/d1")
-        self.assertEqual(req["body"]["arguments"]["model"], "d1:3b")
+        self.assertEqual(req["body"]["arguments"]["model"], "d1:2b")
         self.assertEqual(req["body"]["arguments"]["timeout"], 10.0)
         q_types = {q["id"]: q["type"] for q in req["body"]["arguments"]["questions"]}
         self.assertEqual(q_types, {"variant_choice": "choice", "fit_score": "score"})
