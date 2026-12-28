@@ -1,0 +1,51 @@
+{
+  "schema": "archpat.atlas-s01-s02-audit/v1",
+  "atlas_release": "r6.29",
+  "review_labels": ["S01", "S02"],
+  "audited_at": "2026-12-28T13:53:00+01:00",
+  "mode": "read_only_local_audit",
+  "execution_authority": false,
+  "auto_import": false,
+  "production_status": "HOLD",
+  "sorust_benchmarks": "NOT_RUN",
+  "repositories": [
+    {"repo": "wellmanifest/priority", "present": true, "head": "8c57cde8c07f298f2a78e89a8112f54fce6c722b", "version": "0.1.0-dev", "dirty": 0, "worktrees": 1, "license_file": "LICENSE", "effect_model": "propose-only"},
+    {"repo": "wellmanifest/autonomy", "present": true, "head": "fec3927c0e966f4135840b3f424abf605e98de51", "version": "0.8.1", "dirty": 1, "worktrees": 2, "license_file": null},
+    {"repo": "wellmanifest/urg", "present": true, "head": "a8c72577296d6bc03431e144227da63b1419c61f", "version": "0.1.0-dev", "dirty": 0, "worktrees": 2, "license_file": "LICENSE"},
+    {"repo": "wellmanifest/opportunity-lifecycle", "present": true, "head": "2d195b8ccb66e7771d82d3db84d839becf03979b", "version": "0.1.0-dev", "dirty": 0, "worktrees": 1, "license_file": null},
+    {"repo": "wellmanifest/sorust", "present": true, "head": "db043ea1dd715ba081d8f6a406a8c853018a9ef5", "version": "0.1.0", "dirty": 0, "worktrees": 7, "license_file": null},
+    {"repo": "wellmanifest/code-dsl", "present": true, "head": "0c873f0251cc31602a2ff9d6d20cd56851037cea", "version": "0.1.0-dev", "dirty": 0, "worktrees": 2, "license_file": null},
+    {"repo": "semcod/archpat", "present": true, "head": "fd343f8aa31b7a0c52ee00f12431f28451c7817c", "version": "0.1.0", "dirty": 0, "worktrees": 1, "license": "MIT", "license_file": "LICENSE"},
+    {"repo": "semcod/gitev", "present": true, "head": "88d12df03ec4a8fae50f01889a82b44da16fa40f", "version": "0.7.16.dev0", "dirty": 0, "worktrees": 1, "license_file": "LICENSE"},
+    {"repo": "semcod/grapholog", "present": true, "head": "61a8d0c2bfe2b009792585344cfefee3c5be626c", "version": "0.5.1", "dirty": 0, "worktrees": 1, "license_file": "LICENSE"},
+    {"repo": "semcod/complementarity", "present": true, "head": "77e2aed093053ec0940655c366bc382719a0c3bb", "version": "0.1.0-dev", "dirty": 0, "worktrees": 2, "license_file": null},
+    {"repo": "semcod/apifit", "present": true, "head": "f614f09e61031b012fab5a6dc5cb253944fdf2eb", "version": "0.4.1", "dirty": 0, "worktrees": 1, "license_file": null},
+    {"repo": "subactor/platform", "present": true, "head": "131c09ef404a4595e7b120c61b7d1551da288cd6", "version": "2.2.1", "dirty": 2, "worktrees": 4, "license_file": null},
+    {"repo": "subactor/registry", "present": true, "head": "f655ca29a4d930d85c708892defd91bd8bd83288", "version": "0.1.0", "dirty": 0, "worktrees": 1, "license_file": null},
+    {"repo": "subactor/validator-agent", "present": true, "head": "5d46085977cd1259e9cbdbbcf4f8262ff579e84e", "version": "0.9.97", "dirty": 0, "worktrees": 14, "license_file": "LICENSE"},
+    {"repo": "tom-sapletta-com/priority", "present": true, "head": "8e8dfb5d8498d86152ca782b439932f9ffa38035", "dirty": 0, "worktrees": 1, "license_file": "LICENSE"},
+    {"repo": "heyasa/willman", "present": true, "head": "615707a1c51fa49701ae8bba3cae70dfdb7644f2", "dirty": 0, "worktrees": 6, "license_file": "LICENSE"},
+    {"repo": "paxlet-com/willman", "present": true, "head": "615707a1c51fa49701ae8bba3cae70dfdb7644f2", "dirty": 0, "worktrees": 6, "license_file": "LICENSE"},
+    {"repo": "taskinity/python", "present": true, "head": "d97b4519b1d5f61269f222cf60c39d0665245dc1", "version": "0.4.5", "dirty": 2, "worktrees": 4, "license_file": "LICENSE"},
+    {"repo": "subactor/priority", "present": false},
+    {"repo": "subactor/autonomy", "present": false},
+    {"repo": "subactor/willman", "present": false},
+    {"repo": "subactor/taskinity", "present": false},
+    {"repo": "uritime/urireflect", "present": false}
+  ],
+  "archpat_synthetic_synthesis": {
+    "story_path": "examples/story-local.json",
+    "schema_version": "archpat.synthesis/v1",
+    "input_sha256": "369b9d52f12f02ad0af214c50c96969fe59497c56cdedf1b7c430f3be3154e89",
+    "status": "best_in_catalog",
+    "selected_id": "modular_monolith",
+    "pareto_ids": ["modular_monolith"],
+    "execution_ready": false,
+    "pytest_summary": "120 passed, 1 skipped, 2 failed (missing optional rfc8785 for cross-repo uritime/urt pilot)",
+    "candidates": [
+      {"id": "modular_monolith", "nodes": 13, "edges": 37, "ram_mb_estimate": 192, "total_ram_mb_estimate": 2240, "process_count": 1, "cross_process_edges": 1, "change_surface_prior": 2, "score": 0.24765625, "evidence": "heuristic_unmeasured"},
+      {"id": "worker_split", "nodes": 13, "edges": 37, "ram_mb_estimate": 320, "total_ram_mb_estimate": 2368, "process_count": 2, "cross_process_edges": 4, "change_surface_prior": 6, "score": 0.34484375, "evidence": "heuristic_unmeasured"},
+      {"id": "service_split", "nodes": 13, "edges": 37, "ram_mb_estimate": 576, "total_ram_mb_estimate": 2624, "process_count": 4, "cross_process_edges": 16, "change_surface_prior": 12, "score": null, "evidence": "heuristic_unmeasured"}
+    ]
+  }
+}
